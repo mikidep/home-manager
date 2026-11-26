@@ -31,6 +31,10 @@
 
         # Do you sometimes experience Firefox randomly going back?
         "ui.context_menus.after_mouseup" = true;
+
+        # # Portal integration hopefully
+        # "widget.use-xdg-desktop-portal.file-picker" = 1;
+        # "widget.use-xdg-desktop-portal.mime-handler" = 1;
       };
 
       extensions.packages = with nur.repos.rycee.firefox-addons; [

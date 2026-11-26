@@ -6,14 +6,13 @@
   ...
 }: {
   home.packages = with pkgs; [
-    htop
+    btop
     fortune
     bat
     killall
     screen
     inputs.mikidep-neovim.packages.x86_64-linux.default
     lazygit
-    mmtui
     codex
   ];
   programs.fish = {
@@ -25,7 +24,6 @@
       nvm = "nix run ~/dotfiles/neovim --";
       cat = "bat";
       gc = "git clone $(wl-paste)";
-      nmtui = "nmcli device wifi rescan && command nmtui";
       ns = {
         expansion = "nix shell nixpkgs#%";
         setCursor = true;
@@ -38,11 +36,11 @@
         expansion = "nix run nixpkgs#%";
         setCursor = true;
       };
-      # onixp = {
-      #   position = "anywhere";
-      #   command = "nix";
-      #   expansion = "--override-input nixpkgs nixpkgs";
-      # };
+      onixp = {
+        position = "anywhere";
+        command = "nix";
+        expansion = "--override-input nixpkgs nixpkgs";
+      };
     };
     interactiveShellInit = let
       nix-your-shell = lib.getExe pkgs.nix-your-shell;

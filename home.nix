@@ -4,6 +4,7 @@
   ...
 }: {
   imports = [
+    ./de
     ./shell.nix
     ./ssh.nix
     ./design-tools.nix
@@ -69,32 +70,6 @@
           type = "indirect";
           id = "nixpkgs";
           ref = "nixos-unstable";
-        };
-        flake = inputs.nixpkgs;
-      };
-      nixpkgs-gh = {
-        from = {
-          type = "github";
-          owner = "NixOS";
-          repo = "nixpkgs";
-        };
-        flake = inputs.nixpkgs;
-      };
-      nixpkgs-gh2 = {
-        from = {
-          type = "github";
-          owner = "NixOS";
-          repo = "nixpkgs";
-          ref = "nixos-unstable";
-        };
-        flake = inputs.nixpkgs;
-      };
-      nixpkgs-gh3 = {
-        from = {
-          type = "github";
-          owner = "NixOS";
-          repo = "nixpkgs";
-          ref = "nixpkgs-unstable";
         };
         flake = inputs.nixpkgs;
       };

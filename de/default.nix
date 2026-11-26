@@ -50,14 +50,15 @@ in {
     )
   ];
 
-  i18n.inputMethod = {
-    enabled = null;
-    fcitx5.addons = with pkgs; [
-      fcitx5-gtk
-      kdePackages.fcitx5-qt
-      kdePackages.fcitx5-chinese-addons
-    ];
-  };
+  # i18n.inputMethod = {
+  #   enabled = null;
+  #   fcitx5.addons = with pkgs; [
+  #     fcitx5-gtk
+  #     kdePackages.fcitx5-qt
+  #     kdePackages.fcitx5-chinese-addons
+  #   ];
+  # };
+
   programs.zathura = {
     enable = true;
     options = {
@@ -74,16 +75,56 @@ in {
       main.font = "JuliaMono Nerd Font:size=13.5";
       main.letter-spacing = -1;
       main.include = "${pkgs.foot.themes}/share/foot/themes/kitty";
+      bell.urgent = true;
     };
   };
 
   systemd.user.startServices = true;
-  systemd.user.sessionVariables = {
-    GTK_IM_MODULE = "fcitx5";
-    QT_IM_MODULE = "fcitx5";
-  };
+
+  # systemd.user.sessionVariables = {
+  #   GTK_IM_MODULE = "fcitx5";
+  #   QT_IM_MODULE = "fcitx5";
+  # };
 
   services.udiskie.enable = true;
+
+  programs.rofi = {
+    enable = true;
+    theme = "solarized";
+    settings.modes = let
+      mkMode = {
+        name,
+        path,
+      }: "${name}:${path}";
+    in [
+      "run"
+      "drun"
+      "combi"
+      "calc"
+      (mkMode {
+        name = "pm";
+        path = lib.getExe pkgs.rofi-power-menu;
+      })
+      (mkMode {
+        name = "bib";
+        path = let
+          libpath = "/home/mikidep/Documents/JabRef";
+          rofi-bib = pkgs.writeShellScript "rofi-bib" ''
+            if [ $# -eq 1 ]; then
+              coproc (xdg-open "${libpath}/$1")
+              exit 0
+            else
+              ls -1 --quoting-style literal ${libpath} | grep '\.pdf$'
+            fi
+          '';
+        in "${rofi-bib}";
+      })
+    ];
+    plugins = [
+      pkgs.rofi-calc
+    ];
+  };
+
   xdg = {
     enable = true;
 
@@ -108,22 +149,6 @@ in {
             [null "alt+down"]
           ]);
     };
-
-    # Adapted from
-    # https://github.com/cunbidun/dotfiles/blob/e1577d2335575d331365306c83e2d9d46d17d947/nix/hosts/nixos/home.nix
-    portal = {
-      enable = true;
-      # xdgOpenUsePortal = true;
-      extraPortals = with pkgs; [
-        xdg-desktop-portal-termfilechooser
-        xdg-desktop-portal-gtk
-      ];
-    };
-    portal.config = {
-      common.default = ["gtk"];
-      common."org.freedesktop.impl.portal.FileChooser" = ["termfilechooser"];
-    };
-    # TODO: doesn't work
 
     desktopEntries.whatsapp = {
       type = "Application";

@@ -81,6 +81,7 @@ in {
               "Ctrl+Alt+Shift+${right}" = "move container to workspace next_on_output, workspace next_on_output;";
               "Ctrl+Alt+Shift+${up}" = "exec ${sway-workspace} --move prev-output";
               "Ctrl+Alt+Shift+${down}" = "exec ${sway-workspace} --move next-output";
+              # Does not work, TODO: why?
               "Ctrl+Mod4+Shift+${left}" = "exec ${swayws} swap current prev";
               "Ctrl+Mod4+Shift+${right}" = "exec ${swayws} swap current next";
             };

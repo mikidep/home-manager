@@ -87,7 +87,6 @@
       # the path to your home.nix.
       modules = [
         ./home.nix
-        ./desktop.nix
         (inputs.noctalia.homeModules.default)
         (inputs.nix-index-database.homeModules.nix-index)
       ];

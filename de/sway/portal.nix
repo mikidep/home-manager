@@ -7,7 +7,7 @@
   xdg.portal = assert config.xdg.enable; {
     enable = true;
     config = {
-      sway = {
+      preferred = {
         default = ["gtk"];
         "org.freedesktop.impl.portal.Screenshot" = ["wlr"];
         "org.freedesktop.impl.portal.ScreenCast" = ["wlr"];
@@ -17,5 +17,7 @@
       xdg-desktop-portal-wlr
       xdg-desktop-portal-gtk
     ];
+    # TODO: wlr does not find rofi in PATH
+    # most likely systemd sandboxing
   };
 }

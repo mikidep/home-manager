@@ -36,22 +36,20 @@
               showDiskUsageAsPercent = true;
             }
             {
-              id = "Bluetooth";
+              id = "Tray";
+              hidePassive = false;
             }
-            {
-              id = "Network";
-            }
-            {
-              id = "Volume";
-            }
+            {id = "Bluetooth";}
+            {id = "Network";}
+            {id = "Volume";}
             {
               id = "Battery";
               warningThreshold = 20;
             }
             {
+              id = "Clock";
               formatHorizontal = "ddd dd MMM HH:mm";
               formatVertical = "HH mm";
-              id = "Clock";
               useMonospacedFont = true;
               usePrimaryColor = true;
             }
