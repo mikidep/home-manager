@@ -15,27 +15,25 @@
       id = 0;
       name = "default";
       isDefault = true;
-      settings = {
-        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-        "layers.acceleration.force-enabled" = true;
-        "gfx.webrender.all" = true;
-        "gfx.webrender.enabled" = true;
-        "layout.css.backdrop-filter.enabled" = true;
-        "svg.context-properties.content.enabled" = true;
-        "network.protocol-handler.external.mailto" = false;
-        "browser.tabs.unloadOnLowMemory" = true;
-        "browser.autofocus" = false;
-        "browser.ml.chat.enabled" = false;
-        "browser.search.region" = "IT";
-        "sidebar.verticalTabs" = true;
+      settings =
+        {
+          "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+          "layers.acceleration.force-enabled" = true;
+          "gfx.webrender.all" = true;
+          "gfx.webrender.enabled" = true;
+          "layout.css.backdrop-filter.enabled" = true;
+          "svg.context-properties.content.enabled" = true;
+          "network.protocol-handler.external.mailto" = false;
+          "browser.tabs.unloadOnLowMemory" = true;
+          "browser.autofocus" = false;
+          "browser.ml.chat.enabled" = false;
+          "browser.search.region" = "IT";
+          "sidebar.verticalTabs" = true;
 
-        # Do you sometimes experience Firefox randomly going back?
-        "ui.context_menus.after_mouseup" = true;
-
-        # # Portal integration hopefully
-        # "widget.use-xdg-desktop-portal.file-picker" = 1;
-        # "widget.use-xdg-desktop-portal.mime-handler" = 1;
-      };
+          # Do you sometimes experience Firefox randomly going back?
+          "ui.context_menus.after_mouseup" = true;
+        }
+        // import ./betterfox.nix;
 
       extensions.packages = with nur.repos.rycee.firefox-addons; [
         ublock-origin
@@ -44,6 +42,7 @@
         privacy-badger
         consent-o-matic
         sponsorblock
+        libredirect
       ];
       userChrome = ''
         #statuspanel {

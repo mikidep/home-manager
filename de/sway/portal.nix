@@ -1,8 +1,31 @@
 {
+  lib,
   pkgs,
   config,
   ...
 }: {
+  nixpkgs.overlays = [
+    (_: prev: {
+      xdg-desktop-portal-wlr = prev.xdg-desktop-portal-wlr.overrideAttrs (oldAttrs: {
+        nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [prev.makeWrapper];
+        buildInputs = oldAttrs.buildInputs ++ [prev.wmenu];
+        postInstall = ''
+          ${oldAttrs.postInstall or ""}
+          wrapProgram $out/libexec/xdg-desktop-portal-wlr \
+            --prefix PATH : ${lib.makeBinPath [prev.wmenu]}
+        '';
+      });
+    })
+  ];
+  systemd.user = {
+    services = {
+      xdg-desktop-portal-wlr = {
+        Service = {
+          ExecStart = ["" "${pkgs.xdg-desktop-portal-wlr}/libexec/xdg-desktop-portal-wlr -l DEBUG"];
+        };
+      };
+    };
+  };
   home.packages = with pkgs; [slurp];
   xdg.portal = assert config.xdg.enable; {
     enable = true;

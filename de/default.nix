@@ -24,7 +24,8 @@ in {
   imports = [
     ./sway
     ./noctalia.nix
-    ./firefox.nix
+    ./umbriel
+    ./firefox
   ];
   _module.args = {
     inherit bg terminal;
@@ -72,9 +73,12 @@ in {
   programs.foot = {
     enable = true;
     settings = {
-      main.font = "JuliaMono Nerd Font:size=13.5";
-      main.letter-spacing = -1;
-      main.include = "${pkgs.foot.themes}/share/foot/themes/kitty";
+      main = {
+        font = "JuliaMono Nerd Font:size=13.5";
+        letter-spacing = -1;
+        pad = "0x0 center";
+        include = "${pkgs.foot.themes}/share/foot/themes/kitty";
+      };
       bell.urgent = true;
     };
   };
@@ -172,8 +176,9 @@ in {
       type = "Application";
       name = "Yazi";
       comment = "Launch Yazi";
-      exec = assert config.programs.yazi.enable;
-      assert config.programs.foot.enable; "foot --hold yazi %U";
+      exec =
+        assert config.programs.yazi.enable;
+        assert config.programs.foot.enable; "foot --hold yazi %U";
       terminal = false;
     };
     mimeApps = {

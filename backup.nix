@@ -19,6 +19,7 @@
         mkdir share/systemd
         mv lib/systemd/system share/systemd/user
       '';
+      meta.mainProgram = pkgs.borgmatic.meta.mainProgram;
     };
     backups.main = let
       path = config.home.homeDirectory + "/Documents";
